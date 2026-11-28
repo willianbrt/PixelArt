@@ -16,10 +16,6 @@ TYPE_BRUSH_TIP SquareTip::getType() {
 Surface* SquareTip::getMask(){
     return _surface;
 }
-void  SquareTip::plot(const int& x, const int& y) {
-    _surface->putPixel(x,y,0xFF);
-}
-
 void SquareTip::setSize(int& size){
     _size = size;
 

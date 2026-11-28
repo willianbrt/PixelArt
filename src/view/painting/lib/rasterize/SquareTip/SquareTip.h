@@ -4,14 +4,13 @@
 #include "../../interfaces/IBrushTip/IBrushTip.h"
 #include "../SquareRasterize/SquareRasterize.h"
 
-class SquareTip : public IBrushTip, public IDraw {
+class SquareTip : public IBrushTip {
 private:
     float _rad;
     int _size;
     Transformation _transform;
     
     Surface* _surface;
-    void plot(const int& x, const int& y) override;
 public:
     ~SquareTip();
     SquareTip();

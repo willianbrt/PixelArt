@@ -5,14 +5,14 @@
 #include "../LineRasterize/LineRasterize.h"
 #include "../../interfaces/IPressedStrategy/IPressedStrategy.h"
 
-class LineTip : public IBrushTip, public IDraw {
+class LineTip : public IBrushTip {
 private:
     float _rad;
     int _size;
     Transformation _transform;
 
     Surface* _surface;
-    void plot(const int& x, const int& y) override;
+    
 public:
     LineTip();
     ~LineTip();

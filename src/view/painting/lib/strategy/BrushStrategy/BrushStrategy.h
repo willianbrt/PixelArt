@@ -14,17 +14,15 @@
 #include "../../rasterize/StampRasterize/StampRasterize.h"
 #include "../DrawTool/DrawTool.h"
 
-class BrushStrategy : public IPressedStrategy {
+class BrushStrategy : public IPressedStrategy, DrawTool {
 private:
     Point _startPoint, _from;
     PointF _stabilized;
     DrawingContext* _drawingContext = nullptr;
-    DrawTool* _drawTool;
     CursorContext _cursorContext;
 
     bool _dirX, _dirY;
     bool _change;
-    Color _previousColor;
     int _accSpacing;
     
     ToolRuntimeContext _toolRuntimeContext;
@@ -36,8 +34,6 @@ private:
     void drawHorizontalBrush(Point to, Point from);
     void drawVerticalBrush(Point to, Point from);
     void draw(const Point& pixel);
-    void shape(const int& x, const int& y);
-    void pattern(const int& x, const int& y);
 
 public:
     BrushStrategy(DrawingContext* context);

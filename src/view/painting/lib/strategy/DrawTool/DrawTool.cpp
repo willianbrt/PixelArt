@@ -1,7 +1,7 @@
 #include "DrawTool.h"
 
-DrawTool::DrawTool(DrawingContext* drawingContext, ToolRuntimeContext* toolRuntimeContext) :
-_drawingContext(drawingContext), _toolRuntimeContext(toolRuntimeContext)
+DrawTool::DrawTool(DrawingContext* drawingContext) :
+_drawingContext(drawingContext)
 {}
 // void DrawTool::process(const Color& base){
 //     Color color;
@@ -19,12 +19,12 @@ _drawingContext(drawingContext), _toolRuntimeContext(toolRuntimeContext)
 
 //     color.alpha *= _drawingContext->hardness;
 // }
-void DrawTool::shape(const int& x, const int& y){
+void DrawTool::shape(const int& x, const int& y, const ToolRuntimeContext& toolRuntimeContext){
     ISurface* shape = _drawingContext->shape->getMask();
 
     StampRasterize stamp({(float)x + 0.5f, (float)y + 0.5f},
         {shape->getWidth(), shape->getHeight()},
-        _toolRuntimeContext->drawingAreaSize,
+        toolRuntimeContext.drawingAreaSize,
         _drawingContext->shape->getTransformation());
 
     while(stamp.hasNext()){
@@ -52,15 +52,15 @@ void DrawTool::shape(const int& x, const int& y){
             }
 
             color.alpha *= _drawingContext->hardness;
-            _toolRuntimeContext->drawingSession->putPixel(it.x, it.y, color, &WriteMode::normal);
+            _latestModifications = toolRuntimeContext.drawingSession->putPixel(it.x, it.y, color, &WriteMode::normal, nullptr, true);
             
         } else {
-            pattern(it.x, it.y);
+            pattern(it.x, it.y, toolRuntimeContext);
         }
     }
 }
 
-void DrawTool::pattern(const int& x, const int& y){
+void DrawTool::pattern(const int& x, const int& y, const ToolRuntimeContext& toolRuntimeContext){
     Color color;
 
     ISurface* pattern =
@@ -101,38 +101,6 @@ void DrawTool::pattern(const int& x, const int& y){
     }
 
     color.alpha *= _drawingContext->hardness;
-    _toolRuntimeContext->drawingSession->putPixel(x, y, color, &WriteMode::mask);
+   _latestModifications =  toolRuntimeContext.drawingSession->putPixel(x, y, color, &WriteMode::mask, nullptr, true);
 }
-
-
-// Point DrawTool::tiling(int& x, int& y){
-//     Layer* layer = _preview->getTarget();
-//     Point p = { x, y };
-    
-//     if(_canvasSettings->tilingContext.isTilingX){
-//         p.x = GraphicsEngine::clampedTilePoint(x, layer->getWidth());
-//     }
-//     if(_canvasSettings->tilingContext.isTilingY){
-//         p.y = GraphicsEngine::clampedTilePoint(y, layer->getHeight());
-//     }
-
-//     return p;
-// }
-
-// void DrawTool::symmetry(int& x, int& y, const Color& color, IPixelWriter* pixelWriter){    
-//     Layer* layer = _preview->getTarget();
-    
-//     int toMirrorX = _symmetryContext->pointMirrored(x, layer->getWidth());
-//     int toMirrorY = _symmetryContext->pointMirrored(y, layer->getHeight());
-
-//     if(_symmetryContext->isMirrorX){
-//         pixelWriter->plot(_preview, toMirrorX, y, color);
-//     }            
-//     if(_symmetryContext->isMirrorY){
-//         pixelWriter->plot(_preview, x, toMirrorY, color);
-//     }
-//     if(_symmetryContext->isMirrorX && _symmetryContext->isMirrorY){
-//         pixelWriter->plot(_preview, toMirrorX, toMirrorY, color);
-//     }
-// }
 

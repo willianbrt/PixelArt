@@ -44,14 +44,13 @@ class DrawingSession {
     void commit();
     void clear();
 
-    void putPixel(int x, int y, const Color& color, IPixelWriter* pixelWriter, ISurface* mask = nullptr);
+    vector<Pixel> putPixel(int x, int y, const Color& color, IPixelWriter* pixelWriter, ISurface* mask = nullptr, bool enableMirror = false);
 
     Color getModifiedPixel(int x, int y);
     Color getOriginalPixel(int x, int y);
     bool isModified(int x, int y);
     
     Point tiling(int& x, int& y);
-    void symmetry(int& x, int& y, const Color& color, IPixelWriter* pixelWriter);
 
 };
 class Eraser : public IPixelWriter{
@@ -80,6 +79,12 @@ public:
     Normal();
     void plot(Preview* drawing, int& x, int& y, const Color& color) override;
 };
+class Overwriter : public IPixelWriter{
+private:
+public:
+    Overwriter();
+    void plot(Preview* drawing, int& x, int& y, const Color& color) override;
+};
 
 class WriteMode {
 public:
@@ -87,6 +92,7 @@ public:
     static Normal normal;
     static PreserveAlpha alpha;
     static Mask mask;
+    static Overwriter overwriter;
 };
 
 #endif

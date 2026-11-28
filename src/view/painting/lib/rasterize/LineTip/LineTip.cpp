@@ -10,12 +10,8 @@ TYPE_BRUSH_TIP LineTip::getType() {
     return TYPE_BRUSH_TIP::GEOMTRIC;
 }
 
-
 Surface* LineTip::getMask(){
     return _surface;
-}
-void LineTip::plot(const int& x, const int& y) {
-    _surface->putPixel(x,y,0xFF);
 }
 
 void LineTip::setSize(int& size){

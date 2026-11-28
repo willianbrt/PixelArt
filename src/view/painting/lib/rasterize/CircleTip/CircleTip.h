@@ -3,6 +3,7 @@
 
 #include "../../interfaces/IBrushTip/IBrushTip.h"
 #include "../CircleRasterize/CircleRasterize.h"
+#include "../../interfaces/IDraw/IDraw.h"
 
 class CircleTip : public IBrushTip, public IDraw {
 private:

@@ -38,17 +38,38 @@ bool DrawingSession::isModified(int x, int y){
     return _preview->isDirty(x,y);
 }
 
-void DrawingSession::putPixel(int x, int y, const Color& color, IPixelWriter* pixelWriter, ISurface* mask){
-    Layer* layer = _preview->getTarget();
-    if(layer->isLock()) return;
+vector<Pixel> DrawingSession::putPixel(int x, int y, const Color& color, IPixelWriter* pixelWriter, ISurface* mask, bool enableMirror){
+    vector<Pixel> modified;
 
+    Layer* layer = _preview->getTarget();
+    if(layer->isLock()) return modified;
 
     Point p = tiling(x, y);
-    pixelWriter->plot(_preview, p.x, p.y, color);
 
-    symmetry(p.x, p.y, color, pixelWriter);
+    modified.push_back({p, _preview->getPixel(p.x, p.y) });
+
+    if(enableMirror){
+        int toMirrorX = _symmetryContext->pointMirrored(x, layer->getWidth());
+        int toMirrorY = _symmetryContext->pointMirrored(y, layer->getHeight());
+
+        if(_symmetryContext->isMirrorX){
+            modified.push_back({{ toMirrorX, p.y}, _preview->getPixel(toMirrorX, p.y) });
+        }            
+        if(_symmetryContext->isMirrorY){
+            modified.push_back({{ p.x, toMirrorY}, _preview->getPixel(p.x, toMirrorY) });
+        }
+        if(_symmetryContext->isMirrorX && _symmetryContext->isMirrorY){
+            modified.push_back({{ toMirrorX, toMirrorY}, _preview->getPixel(toMirrorX, toMirrorY) });
+        }
+    }
+    
+    for(auto& pixel : modified){
+        pixelWriter->plot(_preview, pixel.point.x, pixel.point.y, color);
+    }
 
     _dirtyManager->markDirty(_preview->getDirtyArea());
+
+    return modified;
 }
 
 Point DrawingSession::tiling(int& x, int& y){
@@ -64,24 +85,6 @@ Point DrawingSession::tiling(int& x, int& y){
 
     return p;
 }
-
-void DrawingSession::symmetry(int& x, int& y, const Color& color, IPixelWriter* pixelWriter){    
-    Layer* layer = _preview->getTarget();
-    
-    int toMirrorX = _symmetryContext->pointMirrored(x, layer->getWidth());
-    int toMirrorY = _symmetryContext->pointMirrored(y, layer->getHeight());
-
-    if(_symmetryContext->isMirrorX){
-        pixelWriter->plot(_preview, toMirrorX, y, color);
-    }            
-    if(_symmetryContext->isMirrorY){
-        pixelWriter->plot(_preview, x, toMirrorY, color);
-    }
-    if(_symmetryContext->isMirrorX && _symmetryContext->isMirrorY){
-        pixelWriter->plot(_preview, toMirrorX, toMirrorY, color);
-    }
-}
-
 
 Eraser::Eraser(){}
 void Eraser::plot(Preview* drawing, int& x, int& y, const Color& color){
@@ -100,9 +103,7 @@ void Mask::plot(Preview* drawing, int& x, int& y, const Color& color){
 };
 PreserveAlpha::PreserveAlpha() {}
 void PreserveAlpha::plot(Preview* drawing, int& x, int& y, const Color& color){
-    Color modifiedColor = drawing->getPixel(x, y);
-    Color topColor = GraphicsEngine::blendColors(modifiedColor, color);
-    drawing->putPixel(x, y, topColor.hex());
+    //TODO
 };
 Normal::Normal() {}
 void Normal::plot(Preview* drawing, int& x, int& y, const Color& color){
@@ -113,8 +114,13 @@ void Normal::plot(Preview* drawing, int& x, int& y, const Color& color){
       
     drawing->putPixel(x, y, result.hex());
 };
+Overwriter::Overwriter () {}
+void Overwriter::plot(Preview* drawing, int& x, int& y, const Color& color){
+    drawing->putPixel(x, y, color.hex());
+};
 
 Eraser WriteMode::eraser;
 Normal WriteMode::normal;
 PreserveAlpha WriteMode::alpha;
 Mask WriteMode::mask;
+Overwriter WriteMode::overwriter;

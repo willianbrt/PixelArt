@@ -3,6 +3,7 @@
 
 #include "../../graphics/Pixel/Pixel.h"
 #include "../../interfaces/IPressedStrategy/IPressedStrategy.h"
+#include "../../interfaces/IDraw/IDraw.h"
 #include <functional>
 
 class SquareRasterize {

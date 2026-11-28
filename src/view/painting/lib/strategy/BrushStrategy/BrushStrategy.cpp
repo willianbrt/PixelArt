@@ -1,7 +1,7 @@
 #include "BrushStrategy.h"
 
 BrushStrategy::BrushStrategy(DrawingContext* drawingContext) :
-_drawingContext(drawingContext)
+_drawingContext(drawingContext), DrawTool(drawingContext)
 {}
 void BrushStrategy::onPressed(int x, int y, const ToolRuntimeContext& toolRuntimeContext){
     _toolRuntimeContext = toolRuntimeContext;
@@ -17,10 +17,6 @@ void BrushStrategy::onPressed(int x, int y, const ToolRuntimeContext& toolRuntim
     _change = false;
     _accSpacing = 0;
     _from = _startPoint;
-
-    if(_drawTool)
-        delete _drawTool;
-    _drawTool = new DrawTool(_drawingContext, &_toolRuntimeContext);
 
     draw(_startPoint);
 }
@@ -45,26 +41,23 @@ void BrushStrategy::onTracking(int x, int y){
         dirX = (_from.x == p.x), dirY = (_from.y == p.y);
         
         if (_accSpacing >= _drawingContext->spacing) {
-            if(_drawingContext->pixelPerfect){
-                if(dirX && _dirY && !_change){
+            
+            if(_drawingContext->pixelPerfect && _drawingContext->shape->getSize() == 1){
+                if((dirX && _dirY  || _dirX && dirY) && !_change){
                     _change = true;
-                    _toolRuntimeContext.drawingSession->putPixel(_from.x, _from.y, _previousColor, &WriteMode::normal);
-                }
-                else if(_dirX && dirY && ! _change) {
-                    _change = true;
-                    _toolRuntimeContext.drawingSession->putPixel(_from.x, _from.y, _previousColor, &WriteMode::normal);
-                } else{
+                    for(Pixel lastModification : _latestModifications){
+                        _toolRuntimeContext.drawingSession->putPixel( lastModification.point.x, lastModification.point.y, lastModification.color, &WriteMode::overwriter, nullptr, false);
+                    }
+                }else {
                     _change = false;
                 }
             }
 
             draw(p);
+
             _accSpacing = 0;
         } else {
-            if(dirX xor dirY)
-                _accSpacing+=2;
-            else 
-                _accSpacing++;
+            _accSpacing+= (dirX xor dirY) ? 2 : 1;
         }
         _dirX = dirX;
         _dirY = dirY;
@@ -76,8 +69,7 @@ void BrushStrategy::onRelease(){
 }
 
 void BrushStrategy::draw(const Point& pixel){
-    _previousColor = _toolRuntimeContext.drawingSession->getModifiedPixel(pixel.x, pixel.y);
-    _drawTool->shape(pixel.x, pixel.y);
+    shape(pixel.x, pixel.y, _toolRuntimeContext);
 }
 
 bool BrushStrategy::isInitialized(){

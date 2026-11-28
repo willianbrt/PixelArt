@@ -59,11 +59,6 @@ struct PointF{
     PointF(){}
 };
 
-struct Pixel{
-    Point point;
-    unsigned int colorHEX;
-    Pixel(Point point, unsigned int colorHex) : point(point), colorHEX(colorHex){}
-};
 
 struct HistoryPixel{
     unsigned int _oldColor = 0;
@@ -139,4 +134,8 @@ public:
     };
 };
 
+struct Pixel{
+    Point point;
+    Color color;
+};
 #endif
