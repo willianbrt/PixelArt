@@ -4,11 +4,6 @@
 
 class SquareContext : IToolContext{
 public:
-    bool isFilled;
-    
-    int gap = 0;
-    int linelength = 3;
-    int patternLength = gap + linelength;
 };
 
 #endif

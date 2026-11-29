@@ -2,11 +2,12 @@
 
 SquareStrategy::~SquareStrategy(){}
 
-SquareStrategy::SquareStrategy(SquareContext* squareContext,  DrawingContext* drawingContext) :
+SquareStrategy::SquareStrategy(ShapeContext* shapeContext, SquareContext* squareContext,  DrawingContext* drawingContext) :
+_shapeContext(shapeContext),
 _squareContext(squareContext),
-_drawingContext(drawingContext)
+_drawingContext(drawingContext),
+DrawTool(drawingContext)
 {
-    _squareContext->isFilled = false;
 }
 void SquareStrategy::onPressed(int x, int y, const ToolRuntimeContext& toolRuntimeContext){
     _toolRuntimeContext = toolRuntimeContext;
@@ -41,14 +42,12 @@ void SquareStrategy::draw(){
     };
     
     SquareRasterize square(diameter, center);
-    square.filled(_squareContext->isFilled);
+    square.filled(_shapeContext->isFilled);
     square.thinkenss(thinkeness);
     square.draw(*this);
 }
 void SquareStrategy::plot(const int& x, const int& y){
-    Color color = _drawingContext->color;
-    color.alpha *= _drawingContext->hardness;
-    _toolRuntimeContext.drawingSession->putPixel(x, y, color, &WriteMode::normal);
+    pattern(x, y, _toolRuntimeContext);
 }
 
 bool SquareStrategy::isInitialized(){

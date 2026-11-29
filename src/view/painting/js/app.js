@@ -36,6 +36,7 @@ async function init(){
         layerViewModel: (editorId, frameId, layerID)=> { return new module.LayerViewModel(editorId, frameId, layerID); },
         paneToolViewModel: new module.PaneToolbarViewModel(),
         drawingSettingsVM:  new module.DrawingSettingsVM(),
+        shapeSettingsVM:  new module.ShapeSettingsVM(),
         symmetrySettingsVM:  new module.SymmetrySettingsVM(),
         shortcuts: _shortcuts
     });

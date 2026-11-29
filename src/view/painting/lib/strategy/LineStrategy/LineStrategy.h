@@ -13,8 +13,9 @@
 #include "../../objects/DrawingSession/DrawingSession.h"
 #include "../../rasterize/LineRasterize/LineRasterize.h"
 #include "../../rasterize/StampRasterize/StampRasterize.h"
+#include "../DrawTool/DrawTool.h"
 
-class LineStrategy : public IPressedStrategy {
+class LineStrategy : public IPressedStrategy, DrawTool {
 private:
     Point _to, _pivot;
     DrawingContext* _drawingContext = nullptr;

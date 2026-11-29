@@ -15,12 +15,14 @@
 #include "../../objects/DrawingSession/DrawingSession.h"
 #include "../../rasterize/LineRasterize/LineRasterize.h"
 #include "../../rasterize/SquareRasterize/SquareRasterize.h"
+#include "../DrawTool/DrawTool.h"
 
 
-class SquareStrategy : public IPressedStrategy, public IDraw {
+class SquareStrategy : public IPressedStrategy, public IDraw, DrawTool {
 private:
     Point _to, pivotPoint;
     DrawingContext* _drawingContext = nullptr;
+    ShapeContext* _shapeContext = nullptr;
     SquareContext* _squareContext = nullptr;
     CursorContext _cursorContext;
     
@@ -30,7 +32,7 @@ private:
     void draw();
     void plot(const int& x, const int& y) override;
 public:
-    SquareStrategy(SquareContext* squareContext, DrawingContext* context);
+    SquareStrategy(ShapeContext* shapeContext, SquareContext* squareContext, DrawingContext* context);
     ~SquareStrategy();
 
     void onPressed(int x, int y, const ToolRuntimeContext& toolRuntimeContext) override;

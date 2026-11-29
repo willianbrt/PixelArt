@@ -86,11 +86,12 @@ const toolbar = {
     "shape": [
         {
             name:"fill",
-            value: ()=>{ return  false },
+            value: ()=>{ return  app.shapeSettingsVM.getFillMode(); },
             label:"Fill",
             type:"checkbox",
             icon:"colors",
             action: function(value){
+                app.shapeSettingsVM.setFillMode(value);
             }
         },
     ],

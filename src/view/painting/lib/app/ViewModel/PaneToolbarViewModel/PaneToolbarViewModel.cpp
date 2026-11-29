@@ -34,11 +34,11 @@ void PaneToolbarViewModel::setPressedTool(std::string tool){
         return;
     }
     if(tool == "circle"){
-        _toolManager->setRightToolPressed(new CircleStrategy(&_toolSettings->circleContext, &_toolSettings->drawingContext));
+        _toolManager->setRightToolPressed(new CircleStrategy(&_toolSettings->shapeContext, &_toolSettings->circleContext, &_toolSettings->drawingContext));
         return;
     }
     if(tool == "square"){
-        _toolManager->setRightToolPressed(new SquareStrategy(&_toolSettings->squareContext, &_toolSettings->drawingContext));
+        _toolManager->setRightToolPressed(new SquareStrategy(&_toolSettings->shapeContext, &_toolSettings->squareContext, &_toolSettings->drawingContext));
         return;
     }
 }

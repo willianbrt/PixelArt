@@ -2,11 +2,12 @@
 
 CircleStrategy::~CircleStrategy(){}
 
-CircleStrategy::CircleStrategy(CircleContext* circleContext,  DrawingContext* drawingContext) :
+CircleStrategy::CircleStrategy(ShapeContext* shapeContext, CircleContext* circleContext,  DrawingContext* drawingContext) :
+_shapeContext(shapeContext),
 _circleContext(circleContext),
-_drawingContext(drawingContext)
+_drawingContext(drawingContext),
+DrawTool(drawingContext)
 {
-    _circleContext->isFilled = false;
 }
 void CircleStrategy::onPressed(int x, int y, const ToolRuntimeContext& toolRuntimeContext){
     _toolRuntimeContext = toolRuntimeContext;
@@ -40,14 +41,12 @@ void CircleStrategy::draw(){
     };
     
     CircleRasterize circle(diameter, center);
-    circle.filled(_circleContext->isFilled);
+    circle.filled(_shapeContext->isFilled);
     circle.thinkenss(thinkenss);
     circle.draw(*this);
 }
 void CircleStrategy::plot(const int& x, const int& y){
-    Color color = _drawingContext->color;
-    color.alpha *= _drawingContext->hardness;
-    _toolRuntimeContext.drawingSession->putPixel(x, y, color, &WriteMode::normal);
+    pattern(x, y, _toolRuntimeContext);
 }
 
 bool CircleStrategy::isInitialized(){

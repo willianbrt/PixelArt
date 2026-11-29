@@ -2,7 +2,8 @@
 
 LineStrategy::LineStrategy(LineContext* lineContext, DrawingContext* drawingContext) :
 _lineContext(lineContext),
-_drawingContext(drawingContext)
+_drawingContext(drawingContext),
+DrawTool(drawingContext)
 {
 }
 void LineStrategy::onPressed(int x, int y, const ToolRuntimeContext& toolRuntimeContext){
@@ -28,8 +29,6 @@ void LineStrategy::onRelease(){
 void LineStrategy::draw(){
     _toolRuntimeContext.drawingSession->clear();
     int thinkness = _drawingContext->shape->getSize();
-    Color color = _drawingContext->color;
-    color.alpha *= _drawingContext->hardness;
 
     LineRasterize line(_pivot, _to);
     Point start = {
@@ -52,7 +51,7 @@ void LineStrategy::draw(){
                 if(px >= start.x && px <= end.x &&
                 py >= start.y && py <= end.y) continue;
 
-                _toolRuntimeContext.drawingSession->putPixel(px, py, color, &WriteMode::normal);
+                pattern(px, py, _toolRuntimeContext);
             }
         }
         

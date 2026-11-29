@@ -61,7 +61,7 @@ void DrawTool::shape(const int& x, const int& y, const ToolRuntimeContext& toolR
 }
 
 void DrawTool::pattern(const int& x, const int& y, const ToolRuntimeContext& toolRuntimeContext){
-    Color color;
+    Color color = _drawingContext->color;
 
     ISurface* pattern =
         (_drawingContext->pattern && _drawingContext->enablePattern) ? _drawingContext->pattern->getMask() : 
