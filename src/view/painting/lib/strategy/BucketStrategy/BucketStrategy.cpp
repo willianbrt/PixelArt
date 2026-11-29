@@ -4,7 +4,8 @@ BucketStrategy::~BucketStrategy(){}
 
 BucketStrategy::BucketStrategy(BucketContext* bucketContext,  DrawingContext* drawingContext) :
 _bucketContext(bucketContext),
-_drawingContext(drawingContext)
+_drawingContext(drawingContext),
+DrawTool(drawingContext)
 {
 }
 void BucketStrategy::onPressed(int x, int y, const ToolRuntimeContext& toolRuntimeContext){
@@ -34,17 +35,7 @@ void BucketStrategy::draw(const Point& pixel){
     _current.x = GraphicsEngine::clampedTilePoint(pixel.x, canvasW);
     _current.y = GraphicsEngine::clampedTilePoint(pixel.y, canvasH);
 
-
-    Color fillColor = _drawingContext->color;
-    fillColor.alpha *= _drawingContext->hardness;
-
     Color targetColor = _toolRuntimeContext.drawingSession->getModifiedPixel(_current.x, _current.y);
-
-    if(targetColor.red == fillColor.red &&
-        targetColor.green == fillColor.green &&
-        targetColor.blue == fillColor.blue &&
-        targetColor.alpha == fillColor.alpha)
-        return;
 
     vector<Point> queue;
     queue.push_back(pixel);
@@ -66,7 +57,7 @@ void BucketStrategy::draw(const Point& pixel){
         )
             continue;
 
-        _toolRuntimeContext.drawingSession->putPixel(_current.x, _current.y, fillColor, &WriteMode::normal);
+        pattern(_current.x, _current.y, _toolRuntimeContext);
 
         queue.push_back(Point(point.x+1, point.y));
         queue.push_back(Point(point.x-1, point.y));

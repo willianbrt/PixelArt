@@ -6,15 +6,15 @@
 #include "../../context/ToolRuntimeContext/ToolRuntimeContext.h"
 #include "../../context/CursorContext/CursorContext.h"
 #include "../../context/DrawingContext/DrawingContext.h"
-#include "../../context/LineContext/LineContext.h"
 #include "../../context/BucketContext/BucketContext.h"
 #include "../../graphics/GraphicsEngine/GraphicsEngine.h"
 #include "../../graphics/Pixel/Pixel.h"
 #include "../../objects/preview/Preview.h"
 #include "../../objects/layer/Layers.h"
 #include "../../objects/DrawingSession/DrawingSession.h"
+#include "../DrawTool/DrawTool.h"
 
-class BucketStrategy  : public IPressedStrategy {
+class BucketStrategy  : public IPressedStrategy, DrawTool {
 private:
     Point _from;
     DrawingContext* _drawingContext = nullptr;
