@@ -51,7 +51,7 @@ void LineStrategy::draw(){
                 if(px >= start.x && px <= end.x &&
                 py >= start.y && py <= end.y) continue;
 
-                pattern(px, py, _toolRuntimeContext);
+                fill(px, py, _toolRuntimeContext);
             }
         }
         

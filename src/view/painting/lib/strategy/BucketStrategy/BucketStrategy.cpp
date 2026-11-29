@@ -14,12 +14,10 @@ void BucketStrategy::onPressed(int x, int y, const ToolRuntimeContext& toolRunti
     _initialized = true;
     _toolRuntimeContext.drawingSession->begin(_toolRuntimeContext.layer);
 
-    Point to = _toolRuntimeContext.canvasSettings->cursorToCanvas(x, y);
+    _pivot = _toolRuntimeContext.canvasSettings->cursorToCanvas(x, y);
 
-    draw(to);
+    draw(_pivot);
     done();
-    
-    _from = to;
 }
 void BucketStrategy::onTracking(int x, int y){}
 void BucketStrategy::onRelease(){  }
@@ -57,7 +55,7 @@ void BucketStrategy::draw(const Point& pixel){
         )
             continue;
 
-        pattern(_current.x, _current.y, _toolRuntimeContext);
+        fill(_current.x, _current.y, _toolRuntimeContext);
 
         queue.push_back(Point(point.x+1, point.y));
         queue.push_back(Point(point.x-1, point.y));

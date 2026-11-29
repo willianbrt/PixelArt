@@ -46,7 +46,7 @@ void CircleStrategy::draw(){
     circle.draw(*this);
 }
 void CircleStrategy::plot(const int& x, const int& y){
-    pattern(x, y, _toolRuntimeContext);
+    fill(x, y, _toolRuntimeContext);
 }
 
 bool CircleStrategy::isInitialized(){

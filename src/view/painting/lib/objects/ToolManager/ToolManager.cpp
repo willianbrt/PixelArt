@@ -52,7 +52,10 @@ void ToolManager::build(){
 void ToolManager::onPressed(int x, int y, int button){
     build();
     if(buttonMousePressed != KEY_MOUSE::UNPRESSED) return;
-    
+
+    toolRuntimeContext.viewport->pressedCursorX = x;
+    toolRuntimeContext.viewport->pressedCursorY = y;
+
     buttonMousePressed = (KEY_MOUSE)button;
 
     switch(buttonMousePressed){
@@ -72,6 +75,9 @@ void ToolManager::onTracking(int x, int y){
 }
 void ToolManager::onReleased(int x, int y, int button){
     if(static_cast<int>(buttonMousePressed) != button) return;
+
+    toolRuntimeContext.viewport->pressedCursorX = -1;
+    toolRuntimeContext.viewport->pressedCursorY = -1;
     
     switch((KEY_MOUSE)button){
         case KEY_MOUSE::RIGHT_BUTTON: _rightButtonPressed->onRelease(); break;

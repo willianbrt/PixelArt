@@ -16,7 +16,7 @@
 
 class BucketStrategy  : public IPressedStrategy, DrawTool {
 private:
-    Point _from;
+    Point _pivot;
     DrawingContext* _drawingContext = nullptr;
     BucketContext* _bucketContext = nullptr;
     CursorContext _cursorContext;

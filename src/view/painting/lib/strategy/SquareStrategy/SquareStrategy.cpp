@@ -15,8 +15,8 @@ void SquareStrategy::onPressed(int x, int y, const ToolRuntimeContext& toolRunti
     _initialized = true;
     _toolRuntimeContext.drawingSession->begin(_toolRuntimeContext.layer);
 
-    pivotPoint = _toolRuntimeContext.canvasSettings->cursorToCanvas(x, y);
-    _to = pivotPoint;
+    _pivot = _toolRuntimeContext.canvasSettings->cursorToCanvas(x, y);
+    _to = _pivot;
 }
 void SquareStrategy::onTracking(int x, int y){
     Point to = _toolRuntimeContext.canvasSettings->cursorToCanvas(x, y);
@@ -31,14 +31,14 @@ void SquareStrategy::draw(){
     _toolRuntimeContext.drawingSession->clear();
 
     const Point center = {
-        (pivotPoint.x + _to.x) >> 1,
-        (pivotPoint.y + _to.y) >> 1
+        (_pivot.x + _to.x) >> 1,
+        (_pivot.y + _to.y) >> 1
     };
     
     int thinkeness = _drawingContext->shape->getSize();
     const Point diameter = { 
-        std::max(std::abs(_to.x - pivotPoint.x), thinkeness-1), 
-        std::max(std::abs(_to.y - pivotPoint.y), thinkeness-1)
+        std::max(std::abs(_to.x - _pivot.x), thinkeness-1), 
+        std::max(std::abs(_to.y - _pivot.y), thinkeness-1)
     };
     
     SquareRasterize square(diameter, center);
@@ -47,7 +47,7 @@ void SquareStrategy::draw(){
     square.draw(*this);
 }
 void SquareStrategy::plot(const int& x, const int& y){
-    pattern(x, y, _toolRuntimeContext);
+    fill(x, y, _toolRuntimeContext);
 }
 
 bool SquareStrategy::isInitialized(){

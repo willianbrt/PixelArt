@@ -11,5 +11,6 @@ public:
     ~ViewportContext();
     int width, height;
     int cursorX, cursorY;
+    int pressedCursorX = -1, pressedCursorY = -1;
 };
 #endif

@@ -6,7 +6,6 @@
 #include "../../context/ToolRuntimeContext/ToolRuntimeContext.h"
 #include "../../context/CursorContext/CursorContext.h"
 #include "../../context/DrawingContext/DrawingContext.h"
-#include "../../context/LineContext/LineContext.h"
 #include "../../context/SquareContext/SquareContext.h"
 #include "../../graphics/GraphicsEngine/GraphicsEngine.h"
 #include "../../graphics/Pixel/Pixel.h"
@@ -20,7 +19,7 @@
 
 class SquareStrategy : public IPressedStrategy, public IDraw, DrawTool {
 private:
-    Point _to, pivotPoint;
+    Point _to, _pivot;
     DrawingContext* _drawingContext = nullptr;
     ShapeContext* _shapeContext = nullptr;
     SquareContext* _squareContext = nullptr;

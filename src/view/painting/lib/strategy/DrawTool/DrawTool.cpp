@@ -3,22 +3,6 @@
 DrawTool::DrawTool(DrawingContext* drawingContext) :
 _drawingContext(drawingContext)
 {}
-// void DrawTool::process(const Color& base){
-//     Color color;
-
-//     if(_drawingContext->fillMode == FILL_MODE::PRESERVE_ALPHA){// preserve alpha
-//         color = _drawingContext->color;
-//         color.alpha *= base.alpha;
-//     } 
-//     if(_drawingContext->fillMode ==  FILL_MODE::STAMP){ // stamp
-//         color = _drawingContext->shape->getType() == TYPE_BRUSH_TIP::IMAGE ? base : _drawingContext->color;
-//     }
-//     if(_drawingContext->fillMode == FILL_MODE::FILL){ // stamp
-//         color = _drawingContext->color;
-//     }
-
-//     color.alpha *= _drawingContext->hardness;
-// }
 void DrawTool::shape(const int& x, const int& y, const ToolRuntimeContext& toolRuntimeContext){
     ISurface* shape = _drawingContext->shape->getMask();
 
@@ -55,13 +39,13 @@ void DrawTool::shape(const int& x, const int& y, const ToolRuntimeContext& toolR
             _latestModifications = toolRuntimeContext.drawingSession->putPixel(it.x, it.y, color, &WriteMode::normal, nullptr, true);
             
         } else {
-            pattern(it.x, it.y, toolRuntimeContext);
+            fill(it.x, it.y, toolRuntimeContext);
         }
     }
 }
 
-void DrawTool::pattern(const int& x, const int& y, const ToolRuntimeContext& toolRuntimeContext){
-    Color color = _drawingContext->color;
+void DrawTool::fill(const int& x, const int& y, const ToolRuntimeContext& toolRuntimeContext){
+    Color fillColor = _drawingContext->color;
 
     ISurface* pattern =
         (_drawingContext->pattern && _drawingContext->enablePattern) ? _drawingContext->pattern->getMask() : 
@@ -70,11 +54,11 @@ void DrawTool::pattern(const int& x, const int& y, const ToolRuntimeContext& too
 
     if(pattern != nullptr){
         Point origem;
-        Point _startPoint;
         if(_drawingContext->alignMode == ALIGN_MODE::LOCAL){
+            Point pivot = toolRuntimeContext.canvasSettings->cursorToCanvas(toolRuntimeContext.viewport->pressedCursorX, toolRuntimeContext.viewport->pressedCursorY) ;
             origem = {
-                _startPoint.x - (pattern->getWidth() >> 1),
-                _startPoint.y - (pattern->getHeight() >> 1)
+                pivot.x - (pattern->getWidth() >> 1),
+                pivot.y - (pattern->getHeight() >> 1)
             };
         } else if(_drawingContext->alignMode == ALIGN_MODE::SOURCE){
             origem = { 0, 0 };
@@ -86,21 +70,14 @@ void DrawTool::pattern(const int& x, const int& y, const ToolRuntimeContext& too
         
         Color patternColor = pattern->getPixel(srcPattern.x, srcPattern.y);
 
-        // if(_drawingContext->isSolidColor){
-        //     color = _drawingContext->color;
-        //     color.alpha *= patternColor.alpha;
-        // } else {
-        //     color = patternColor;
-        // }
         if(_drawingContext->fillMode == FILL_MODE::PRESERVE_ALPHA){
-            color = _drawingContext->color;
-            color.alpha *= patternColor.alpha;
+            fillColor = _drawingContext->color;
+            fillColor.alpha *= patternColor.alpha;
         } else {
-            color = patternColor;
+            fillColor = patternColor;
         }
     }
 
-    color.alpha *= _drawingContext->hardness;
-   _latestModifications =  toolRuntimeContext.drawingSession->putPixel(x, y, color, &WriteMode::mask, nullptr, true);
+    fillColor.alpha *= _drawingContext->hardness;
+    _latestModifications =  toolRuntimeContext.drawingSession->putPixel(x, y, fillColor, &WriteMode::mask, nullptr, true);
 }
-
