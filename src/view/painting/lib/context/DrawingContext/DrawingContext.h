@@ -20,7 +20,6 @@ enum FILL_MODE{
 };
 
 enum ALIGN_MODE{
-    BRUSHING = 0,
     LOCAL = 1,
     SOURCE = 2
 };
@@ -40,7 +39,7 @@ public:
     IBrushTip* shape = nullptr;
     IBrushTip* pattern = nullptr;
     FILL_MODE fillMode = FILL_MODE::FILL;
-    ALIGN_MODE alignMode = ALIGN_MODE::BRUSHING;
+    ALIGN_MODE alignMode = ALIGN_MODE::LOCAL;
 
 };
 

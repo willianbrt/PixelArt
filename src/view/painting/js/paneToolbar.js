@@ -320,6 +320,10 @@ async function buildModalBrush(){
     });
 
 
+    let selectFillMode = document.querySelector("#fill-mode");
+    selectFillMode.onchange = (e)=>{ 
+        app.drawingSettingsVM.setFillMode(e.srcElement.value);
+    };
     let selectAlignMode = document.querySelector("#align-mode");
     selectAlignMode.onchange = (e)=>{ 
         app.drawingSettingsVM.setAlignMode(e.srcElement.value);

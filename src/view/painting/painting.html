@@ -332,42 +332,17 @@
                                     <button class="btn-choice" style="flex: 1;"><span class="material-symbols-outlined">delete</span>Remover</button>
                                     <button class="btn-choice" style="flex: 1;"><span class="material-symbols-outlined">delete</span>Remover</button>
                                 </div> -->
-
-
-                                            
-                                <!-- <div class="tab">
-                                    <div class="tab-nav">
-                                        <div class="tab-nav-item active" data-page-id="tab-brush-shape">Shape</div>
-                                        <div class="tab-nav-item" data-page-id="tab-brush-patterns">Shape And Mask</div>
-                                    </div>
-                                    
-                                    <div class="tab-items">
-                                        <div class="tab-select active" id="tab-brush-shape">
-                                            <div class="input-group al-end">
-                                                <span class="input-label">${Fill}</span>
-                                                <select id="mode-brush">
-                                                    <option value="solid">Solid Color</option>
-                                                    <option value="stamp">Stamp</option>
-                                                    <option value="preserve-opacity">Preserve Opacity</option>
-                                                    <option value="pattern">Pattern</option> 
-                                                </select>
-                                            </div>
-                                        </div>
-
-                                        <div class="tab-select" id="tab-brush-patterns">
-                                        </div>
-                                    </div>
-                                </div> -->
-
-                                <div class="input-group  al-end">
-                                    <div class="checkbox">
-                                        <input type="checkbox" name="solid-color"/>
-                                        <label for="solid-color"></label>
-                                    </div>
-                                    <label class="input-label" for="solid-color">Solid Color</label>
-                                </div>
                             </div>
                         </div>
+                    </div>
+
+                    <div class="input-group al-end">
+                        <span class="input-label">${Fill}</span>
+                        <select id="fill-mode">
+                            <option value="solid">Solid Color</option>
+                            <option value="stamp">Stamp</option>
+                            <option value="preserve_alpha">Preserve Opacity</option>
+                        </select>
                     </div>
                 </section>
                 
@@ -388,11 +363,11 @@
                         <!-- <div class="brush-pattern" style="width: 24px;height: 24px;"><span class="material-symbols-outlined">block</span></div> -->
                     </div>
                     <div class="input-group al-end">
-                        <span class="input-label">${Pattern}</span>
+                        <span class="input-label">${Alingn Mode}</span>
                         <select id="align-mode">
-                            <option value="local">Align to Local</option>
-                            <option value="source">Align to Source</option>
-                            <option value="source">Align to Canvas</option>
+                            <option value="brushing">Continuos</option>
+                            <option value="local">Local</option>
+                            <option value="source">Source</option>
                         </select>
                     </div>
                 </section>

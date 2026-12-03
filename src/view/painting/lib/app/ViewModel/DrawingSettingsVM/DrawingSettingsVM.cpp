@@ -60,9 +60,6 @@ void DrawingSettingsVM::setPixelPerfect(bool isEnabled){
 
 void DrawingSettingsVM::setAlignMode(string alignMode){
     ALIGN_MODE align;
-    if(alignMode == "brushing"){
-        align = ALIGN_MODE::BRUSHING;
-    }
     if(alignMode == "local"){
         align = ALIGN_MODE::LOCAL;
     }

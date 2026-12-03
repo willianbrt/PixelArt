@@ -20,7 +20,7 @@ void DrawTool::shape(const int& x, const int& y, const ToolRuntimeContext& toolR
         Color shapeColor = shape->getPixel(src.x, src.y);
         if(shapeColor.alpha == 0.0f) continue;
         
-        if(_drawingContext->alignMode == ALIGN_MODE::BRUSHING){
+        if(!_drawingContext->enablePattern){
             Color color;
 
 
