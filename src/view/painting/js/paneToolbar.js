@@ -1,5 +1,5 @@
 import { app } from "./app.js"
-import { modal, pagination } from "./elements.js"
+import { modal, pagination, select } from "./elements.js"
 
 
 let history;
@@ -235,88 +235,123 @@ async function buildModalBrush(){
     let patternRepository = await PatternRepository();
     
     var modalBrush = modal({modalId: "modal-brush", triggerId: "btn-modal-brush"});
-    var shapePagination = pagination({
-        id: "#shape-patterns",
-        data: {
-            data: [
-                {brushTip: "square", icon: "brush_tip_square.png"},
-                {brushTip: "circle", icon: "brush_tip_circle.png"},
-                {brushTip: "line", icon: "brush_tip_line.png"}
-            ],
-            dataLength: 3,
-        },
-        element: function(data) {
-            const pageElementList = this;
-            let brushPattern = document.createElement("div");
-            brushPattern.className = "brush-pattern";
+    
+    let selShape = select({
+        id:"shape",
+        groups: [
+            {
+                name: "system-shapes",
+                keyValue:"value",
+                onchange: (data)=>{
+                    console.log(data)
+                    app.drawingSettingsVM.setShape(data.value, 0xFF00FFFF);
+                },
+                search: async(index,limit)=>{
+                    return {
+                        data:[{
+                            value: "square",
+                            icon: "brush_tip_square.png",
+                        },
+                        {
+                            value: "circle",
+                            icon: "brush_tip_circle.png",
+                        },
+                        {
+                            value: "line",
+                            icon: "brush_tip_line.png",
+                        }],
+                        size: 3
+                    };
+                },
+                optionElem:(data)=>{
+                    let brushPattern = document.createElement("div");
+                    brushPattern.className = "brush-pattern";
+                    let brushView = document.createElement("img");
+                    brushView.className = "material-symbols-outlined";
+                    brushView.src = "./../../resource/img/" + data.icon;
+                    brushPattern.append(brushView);
 
-            let brushView = document.createElement("img");
-            brushView.className = "material-symbols-outlined";
-            brushView.src = "./../../resource/img/" + data.icon;
 
-            brushPattern.append(brushView);
-            brushPattern.addEventListener("click", function(e){
-                app.drawingSettingsVM.setShape(data.brushTip, 0xFF00FFFF);
-
-                pageElementList.querySelector('.brush-pattern.active')?.classList.remove('active');
-                this.classList.add("active");
-            });
-
-            return brushPattern;
-        }
-    });
-
-    var customShapePagination = pagination({
-        id: "#custom-patterns",
-        empty: ()=>{
-            let elem = document.createElement("span");
-            elem.className = "text";
-            elem.innerText = "Nenhum pincel encontrado.";
-            return elem;
-        },
-        search: async (index,limit)=>{
-            return {
-                data: await patternRepository.getAll(index*limit, limit),
-                dataLength: await patternRepository.getSize()
-            };
-        },
-        element: function(data){
-            const brush = elemPagination("custom-patterns", {
-                data,
-                onchange: ()=>{
+                    return brushPattern;
+                }
+            },
+            {
+                name: "shape-list", 
+                keyValue:"id",
+                onchange: (data)=>{
                     const patternPtr = app.malloc(data.buffer);
                     const size = data.buffer.byteLength/4;
                     app.drawingSettingsVM.setCustomShape(patternPtr, size, data.width);
-                }
-            });
-            return brush;
-        }
+                },
+                search: async(index,limit)=>{
+                    return {
+                        data:await patternRepository.getAll(index*limit, limit),
+                        size: await patternRepository.getSize()
+                    }
+                },
+                optionElem:(data)=>{
+                    let elemPattern = document.createElement("div");
+                    elemPattern.append(canvasBrushPattern({ data: data, canvasWidth: 24, canvasHeight: 24  }));
+                    
+                    return elemPattern;
+                },
+            }
+        ]
     });
-    var maskPagination  = pagination({
-        id: "#mask-patterns",
-        empty: ()=>{
-            let elem = document.createElement("span.text");
-            elem.className = "text";
-            elem.innerText = "Nenhuma máscara encontrada.";
-            return elem;
-        },
-        search: async (index,limit)=>{
-            return {
-                data: await patternRepository.getAll(index*limit, limit),
-                dataLength: await patternRepository.getSize()
-            };
-        },
-        element: function (data){
-            const brush = elemPagination("mask-patterns", {
-                data,
-                onchange: ()=>{
+
+    let selPattern = select({
+        id:"pattern",
+        groups: [
+            {
+                name:"system-patterns",
+                onchange: (data)=>{
+                    // app.drawingSettingsVM.setShape(data.value, 0xFF00FFFF);
+                },
+                search: async(index,limit)=>{
+                    return {
+                        data:[{
+                            value: "none",
+                            text: "None",
+                        },
+                        {
+                            value: "brush",
+                            text: "Brush Pattern",
+                        }],
+                        size: 2
+                    }
+                },
+                keyValue:"value",
+                optionElem:(data)=>{
+                    let valueElement = document.createElement("div");
+                    valueElement = document.createElement("span");
+                    valueElement.className = "input-label";
+                    valueElement.innerText = data.text;
+
+                    return valueElement;
+                },
+            },
+            {
+                name:"pattern-list",
+                keyValue:"id",
+                search: async(index,limit)=>{
+                    return {
+                        data:await patternRepository.getAll(index*limit, limit),
+                        size: await patternRepository.getSize()
+                    }
+                },
+                onchange: (data)=>{
                     const patternPtr = app.malloc(data.buffer);
                     const size = data.buffer.byteLength/4;
                     app.drawingSettingsVM.setPattern(patternPtr, size, data.width);
-                }
-            });
-            return brush;
-        }
+                },
+                optionElem:(data)=>{
+                    let elemPattern = document.createElement("div");
+                    elemPattern.append(canvasBrushPattern({ data: data, canvasWidth: 24, canvasHeight: 24  }));
+                    
+                    return elemPattern;
+                },
+            }
+        ]
     });
 
 
@@ -471,14 +506,13 @@ function createToolOption(toolOptions) {
 }
 
 
-function elemPagination(parent, options){
-    const { data, canvasWidth = 24, canvasHeight = 24, onchange } = options;
+function canvasBrushPattern(options){
+    const { data, canvasWidth = 24, canvasHeight = 24 } = options;
+    const repeat = {x: 1, y: 1};
+    const transform = fitContent({x: data.width, y: data.height}, {x: canvasWidth, y: canvasHeight}, repeat);
 
-    const transform = fitContent({x: data.width, y: data.height}, {x: canvasWidth, y: canvasWidth});
-    
     let buffer = [];
     for(let i = 0; i < data.buffer.byteLength; i+=4){
-
         buffer[i]   = data.buffer[i+1];
         buffer[i+1] = data.buffer[i+2]; 
         buffer[i+2] = data.buffer[i+3];
@@ -490,28 +524,22 @@ function elemPagination(parent, options){
     let offPattern = document.createElement("canvas");
     offPattern.width = data.width;
     offPattern.height = data.height;
+    offPattern.imageSmoothingEnabled = false;
     const offContext = offPattern.getContext("2d");
     offContext.putImageData(imgData, 0, 0);
 
-    let canvasPattern = document.createElement("canvas");
-    canvasPattern.width = canvasWidth;
-    canvasPattern.height = canvasHeight;
-    const context = canvasPattern.getContext("2d");
-    context.imageSmoothingEnabled = false;
-    context.clearRect(0,0, canvasPattern.width, canvasPattern.height);
-    context.drawImage(offPattern, transform.pan.x, transform.pan.y, transform.resized.x, transform.resized.y);
+    const imagem = offPattern.toDataURL("image/png");
+    let canvasPattern = document.createElement("img");
+    canvasPattern.src = imagem;
+    canvasPattern.width = transform.resized.x;
+    canvasPattern.height = transform.resized.y;
+    canvasPattern.style.imageRendering = "pixelated";
+
 
     let brushPattern = document.createElement("div");
-    brushPattern.className = "brush-pattern";
+    brushPattern.className = "brush-pattern fill-pattern";
 
     brushPattern.append(canvasPattern);
-    brushPattern.addEventListener("click", function(){
-        onchange(data);
-        
-        const pageElementList = document.getElementById(parent);
-        pageElementList.querySelector('.brush-pattern.active')?.classList.remove('active');
-        this.classList.add("active");
-    });
 
     return brushPattern;
 }
@@ -723,12 +751,12 @@ function onUpdateBrush(){
 
     renderPreview.forEach((render)=>{ render.draw(brush); });
 }
-function fitContent(source, dest){
-    let scale = Math.min(dest.x/source.x, dest.y/source.y);
+function fitContent(source, dest, repeat={x:1, y:1}){
+    let scale = Math.min(dest.x/repeat.x/source.x, dest.y/repeat.y/source.y);
     let resized = {x: source.x*scale, y: source.y*scale};
     let pan = {
-        x: (dest.x - resized.x) / 2,
-        y: (dest.y - resized.y) / 2
+        x: (dest.x - resized.x*repeat.x) / 2,
+        y: (dest.y - resized.y*repeat.y) / 2
     }
     return {
         scale,

@@ -315,6 +315,8 @@
                     <div class="header-section">
                         <h4>Shape</h4>
                     </div>
+
+<!-- 
                     <div class="tab">
                         <div class="tab-nav">
                             <div class="tab-nav-item active" data-page-id="tab-shape-patterns">Geometric</div>
@@ -328,13 +330,40 @@
 
                             <div class="tab-select" id="tab-custom-patterns">
                                 <div id="custom-patterns"></div>
-                                <!-- <div class="row g-4">
+                                <div class="row g-4">
                                     <button class="btn-choice" style="flex: 1;"><span class="material-symbols-outlined">delete</span>Remover</button>
                                     <button class="btn-choice" style="flex: 1;"><span class="material-symbols-outlined">delete</span>Remover</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+ -->
+
+                    
+                    <div class="input-group">
+                        <span class="input-label">${Shape}</span>
+
+                        <div class="dropdown select-dropdown" id="shape">
+                            <a class="dropdown-label">None</a>
+                            <div class="dropdown-menu">
+                                <!-- <div class="dropdown-group">
+                                    <div class="dropdown-item" data-value="none"><span class="input-label">None</span></div>
+                                    <div class="dropdown-item" data-value="none"><span class="input-label">Brush Pattern</span></div>
+                                </div> -->
+                                <!-- <div class="dropdown-group">
+                                    <div class="pattern-list">
+                                        <div class="brush-pattern"><img class="material-symbols-outlined" src="./../../resource/img/brush_tip_line.png"></div>
+                                        <div class="brush-pattern"><img class="material-symbols-outlined" src="./../../resource/img/brush_tip_line.png"></div>
+                                        <div class="brush-pattern"><img class="material-symbols-outlined" src="./../../resource/img/brush_tip_line.png"></div>
+                                        <div class="brush-pattern"><img class="material-symbols-outlined" src="./../../resource/img/brush_tip_line.png"></div>
+                                        <div class="brush-pattern"><img class="material-symbols-outlined" src="./../../resource/img/brush_tip_line.png"></div>
+                                        <div class="brush-pattern"><img class="material-symbols-outlined" src="./../../resource/img/brush_tip_line.png"></div>
+                                    </div>
                                 </div> -->
                             </div>
                         </div>
                     </div>
+
 
                     <div class="input-group al-end">
                         <span class="input-label">${Fill}</span>
@@ -349,25 +378,41 @@
                 <section class="col g-4" id="pane-pattern">
                     <div class="header-section">
                         <div class="input-group">
-                            <div class="checkbox">
-                                <input type="checkbox" name="enable-pattern"/>
-                                <label for="enable-pattern"></label>
-                            </div>
                             <label class="input-label" for="enable-pattern">
                                 <h4>Pattern</h4>
                             </label>
                         </div>
                     </div>
+                    
+                    <div class="input-group">
+                        <span class="input-label">${Pattern}</span>
 
-                    <div id="mask-patterns">
-                        <!-- <div class="brush-pattern" style="width: 24px;height: 24px;"><span class="material-symbols-outlined">block</span></div> -->
+                        <div class="dropdown select-dropdown" id="pattern">
+                            <a class="dropdown-label">None</a>
+                            <div class="dropdown-menu">
+                                <!-- <div class="dropdown-group">
+                                    <div class="dropdown-item" data-value="none"><span class="input-label">None</span></div>
+                                    <div class="dropdown-item" data-value="none"><span class="input-label">Brush Pattern</span></div>
+                                </div> -->
+                                <!-- <div class="dropdown-group">
+                                    <div class="pattern-list">
+                                        <div class="brush-pattern"><img class="material-symbols-outlined" src="./../../resource/img/brush_tip_line.png"></div>
+                                        <div class="brush-pattern"><img class="material-symbols-outlined" src="./../../resource/img/brush_tip_line.png"></div>
+                                        <div class="brush-pattern"><img class="material-symbols-outlined" src="./../../resource/img/brush_tip_line.png"></div>
+                                        <div class="brush-pattern"><img class="material-symbols-outlined" src="./../../resource/img/brush_tip_line.png"></div>
+                                        <div class="brush-pattern"><img class="material-symbols-outlined" src="./../../resource/img/brush_tip_line.png"></div>
+                                        <div class="brush-pattern"><img class="material-symbols-outlined" src="./../../resource/img/brush_tip_line.png"></div>
+                                    </div>
+                                </div> -->
+                            </div>
+                        </div>
                     </div>
-                    <div class="input-group al-end">
-                        <span class="input-label">${Alingn Mode}</span>
+
+                    <div class="input-group">
+                        <span class="input-label">${Align}</span>
                         <select id="align-mode">
-                            <option value="brushing">Continuos</option>
-                            <option value="local">Local</option>
-                            <option value="source">Source</option>
+                            <option value="local">to Local</option>
+                            <option value="source">to Source</option>
                         </select>
                     </div>
                 </section>
@@ -436,7 +481,7 @@
             if (dropdownRect.bottom + contentRect.height > window.innerHeight) {
                 dropdownMenu.style.top = `-${contentRect.height}px`;
             } else {
-                dropdownMenu.style.top = 'calc(100% + 8px)';
+                dropdownMenu.style.top = 'calc(100% + 2px)';
             }
 
             let abort = new AbortController();

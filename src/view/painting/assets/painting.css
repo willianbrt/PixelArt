@@ -138,7 +138,7 @@ input[type="range"]::-webkit-slider-thumb{
 }
 
 
-select{
+select, .select-dropdown  .dropdown-label{
     border: none;
     outline: none;
     max-width: 112px;
@@ -147,7 +147,7 @@ select{
     background-color: transparent;
     font-family: "Jersey 10", sans-serif;
     font-size: 16px;
-    padding: 4px 8px;
+    padding: 4px 4px 4px 8px;
     background: #896a95;
     border-radius: 4px;
 }
@@ -164,6 +164,24 @@ select option:hover{
 
 select.select-ghost{
     background: transparent;
+}
+
+.dropdown [data-group="system-shapes"]{
+    display: flex;
+    flex-direction: row;
+    gap: 4px;
+    padding: 8px 16px;
+}
+.dropdown [data-group="system-shapes"] .dropdown-option{
+    display: flex;
+    flex-direction: row;
+    padding: 0;
+}
+.pattern-list{
+    display: grid;
+    grid-template-columns: repeat(4, 32px);
+    gap: 6px 4px;
+    padding: 8px 16px;
 }
 
 
@@ -789,6 +807,10 @@ span.line{
     background-color: #ffffff55;
     margin: 8px auto;
 }
+.brush-pattern{
+    width: 24px;
+    height: 24px;
+}
 .brush-pattern, .brush-pattern-preview{
     color: #000;
     background-color: #ffffff21;
@@ -926,3 +948,14 @@ span.line{
     height: 16px;
     width: 50%;
 }
+/* 
+
+.brush-pattern.fill-pattern canvas {
+    border-radius: 2px;
+}
+.brush-pattern.fill-pattern {
+    border-radius: 2px;
+    border: #e7deea 1px solid;
+    padding: 1px;
+    width: max-content;
+} */

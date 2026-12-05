@@ -27,19 +27,19 @@ export function modal(options){
     
 
 
-    let tab = document.querySelector(".tab");
-    let nav = tab.querySelector(".tab-nav");
-    let navItems = nav.querySelectorAll(".tab-nav-item");
-    navItems.forEach((navItem)=>{
-        navItem.onclick = ()=>{
-            nav.querySelector(".tab-nav-item.active")?.classList.remove("active");
-            tab.querySelector(".tab-items .tab-select.active")?.classList.remove("active");
+let tab = document.querySelector(".tab");
+let nav = tab?.querySelector(".tab-nav");
+let navItems = nav?.querySelectorAll(".tab-nav-item");
+navItems?.forEach((navItem)=>{
+    navItem.onclick = ()=>{
+        nav.querySelector(".tab-nav-item.active")?.classList.remove("active");
+        tab.querySelector(".tab-items .tab-select.active")?.classList.remove("active");
 
-            navItem.classList.add("active");
-            let tabPane = document.getElementById(navItem.dataset.pageId);
-            tabPane?.classList.add("active");
-        }
-    });
+        navItem.classList.add("active");
+        let tabPane = document.getElementById(navItem.dataset.pageId);
+        tabPane?.classList.add("active");
+    }
+});
 
 
 export async function pagination(options){
@@ -130,10 +130,65 @@ export async function pagination(options){
         pages.innerHTML = "";
         
         for(let i = 0; i < Math.min(limit, data.data.length); i++ ){
+            if(!data.data[i].type)data.data[i].type = "repository";
             pages.append(element.call(pages, data.data[i]));
         }
     }
     return {
         update: ()=> changeIndex(_index)
     }
+}
+
+
+
+export async function select(options){
+    const { id, groups } = options;
+
+    const selectDrop = document.getElementById(id);
+    const dropdownMenu = selectDrop.querySelector(".dropdown-menu");
+
+    groups.forEach(async ({name, search, keyValue, onchange, optionElem})=>{
+
+        const groupElem = document.createElement("div");
+        groupElem.className = "dropdown-group";
+        groupElem.dataset.group = name;
+        dropdownMenu.append(groupElem);
+
+        const groupContent = document.createElement("div");
+        groupContent.className = "dropdown-group-content";
+        groupElem.append(groupContent);
+
+
+        let raw = await search();
+        raw.data.forEach(data=>{
+            const dropdownItem = document.createElement("div");
+            dropdownItem.className = "dropdown-option";
+            dropdownItem.dataset.value = data[keyValue];
+            dropdownItem.append(optionElem(data));
+            dropdownItem.onclick = ()=>{
+                onchange(data);
+                value(name, data[keyValue]);
+            };
+            groupContent.append(dropdownItem);
+        });
+    });
+    
+
+    function value(group, val){
+        const groupElem = selectDrop.querySelector(`[data-group="${group}"]`);
+        const option = groupElem.querySelector(`.dropdown-option[data-value="${val}"]`);
+        groupElem.querySelector(`.dropdown-option.active`)?.classList.toggle("active", false);
+        option?.classList.toggle("active", true);
+
+
+        const valueLabel = selectDrop.querySelector(".dropdown-label");
+        valueLabel.innerHTML = "";
+        valueLabel.append(option?.cloneNode(true));
+    }
+
+    const select = {
+        value
+    };
+
+    return select;
 }
