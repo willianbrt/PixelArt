@@ -232,6 +232,8 @@ async function buildToolbar(){
 }
 
 async function buildModalBrush(){
+    const brush = app.drawingSettingsVM.getBrush();
+    console.log(brush)
     let patternRepository = await PatternRepository();
     
     var modalBrush = modal({modalId: "modal-brush", triggerId: "btn-modal-brush"});
@@ -243,8 +245,7 @@ async function buildModalBrush(){
                 name: "system-shapes",
                 keyValue:"value",
                 onchange: (data)=>{
-                    console.log(data)
-                    app.drawingSettingsVM.setShape(data.value, 0xFF00FFFF);
+                    app.drawingSettingsVM.setShape(data.value);
                 },
                 search: async(index,limit)=>{
                     return {
@@ -262,6 +263,13 @@ async function buildModalBrush(){
                         }],
                         size: 3
                     };
+                },
+                header: ()=>{
+                    let title = document.createElement("span");
+                    title.innerText = "Geometric";
+                    title.className = "title";
+
+                    return title; 
                 },
                 optionElem:(data)=>{
                     let brushPattern = document.createElement("div");
@@ -289,11 +297,15 @@ async function buildModalBrush(){
                         size: await patternRepository.getSize()
                     }
                 },
+                header: ()=>{
+                    let title = document.createElement("span");
+                    title.innerText = "Custom Shape";
+                    title.className = "title";
+
+                    return title; 
+                },
                 optionElem:(data)=>{
-                    let elemPattern = document.createElement("div");
-                    elemPattern.append(canvasBrushPattern({ data: data, canvasWidth: 24, canvasHeight: 24  }));
-                    
-                    return elemPattern;
+                    return canvasBrushPattern({ data: data, canvasWidth: 24, canvasHeight: 24  });
                 },
             }
         ]
@@ -304,30 +316,37 @@ async function buildModalBrush(){
         groups: [
             {
                 name:"system-patterns",
+                // style:"list",
                 onchange: (data)=>{
-                    // app.drawingSettingsVM.setShape(data.value, 0xFF00FFFF);
+                    // app.drawingSettingsVM.setShape(data.value);
                 },
                 search: async(index,limit)=>{
+                    console.log(brush.pattern)
                     return {
-                        data:[{
-                            value: "none",
-                            text: "None",
+                        data:[
+                        {
+                            value: 0,
+                            icon: "block",
                         },
                         {
-                            value: "brush",
-                            text: "Brush Pattern",
-                        }],
+                            value: 1,
+                            icon: "format_paint",
+                        },
+                    ],
                         size: 2
                     }
                 },
                 keyValue:"value",
                 optionElem:(data)=>{
-                    let valueElement = document.createElement("div");
-                    valueElement = document.createElement("span");
-                    valueElement.className = "input-label";
-                    valueElement.innerText = data.text;
+                    let brushPattern = document.createElement("div");
+                    brushPattern.className = "brush-pattern";
 
-                    return valueElement;
+                    let brushView = document.createElement("span");
+                    brushView.className = "material-symbols-outlined";
+                    brushView.innerText = data.icon;
+                    brushPattern.append(brushView);
+
+                    return brushPattern;
                 },
             },
             {
@@ -344,25 +363,96 @@ async function buildModalBrush(){
                     const size = data.buffer.byteLength/4;
                     app.drawingSettingsVM.setPattern(patternPtr, size, data.width);
                 },
+                header: ()=>{
+                    let title = document.createElement("span");
+                    title.innerText = "Custom Pattern";
+                    title.className = "title";
+
+                    return title; 
+                },
                 optionElem:(data)=>{
-                    let elemPattern = document.createElement("div");
-                    elemPattern.append(canvasBrushPattern({ data: data, canvasWidth: 24, canvasHeight: 24  }));
-                    
-                    return elemPattern;
+                    console.log(data)
+                    return canvasBrushPattern({ data: data, canvasWidth: 24, canvasHeight: 24  });
                 },
             }
         ]
     });
 
+    let selFill = select({
+        id:"fill-mode",
+        groups: [
+            {
+                name:"fill-mode",
+                style:"list",
+                search: async(index,limit)=>{
+                    return {
+                        data:[{
+                            value: 0,
+                            text: "Solid Color",
+                        },
+                        {
+                            value: 1,
+                            text: "Stamp",
+                        },
+                        {
+                            value: 2,
+                            text: "Preserve Alpha",
+                        }],
+                        size: 3
+                    }
+                },
+                keyValue:"value",
+                onchange: (data)=>{
+                    app.drawingSettingsVM.setFillMode(data.value);
+                },
+                optionElem:(data)=>{
+                    let valueElement = document.createElement("div");
+                    valueElement = document.createElement("span");
+                    valueElement.className = "option-label";
+                    valueElement.innerText = data.text;
 
-    let selectFillMode = document.querySelector("#fill-mode");
-    selectFillMode.onchange = (e)=>{ 
-        app.drawingSettingsVM.setFillMode(e.srcElement.value);
-    };
-    let selectAlignMode = document.querySelector("#align-mode");
-    selectAlignMode.onchange = (e)=>{ 
-        app.drawingSettingsVM.setAlignMode(e.srcElement.value);
-    };
+                    return valueElement;
+                },
+            }
+        ]
+    });
+    let selAlign = select({
+        id:"align-mode",
+        groups: [
+            {
+                name:"align-mode",
+                style:"list",
+                search: async(index,limit)=>{
+                    return {
+                        data:[{
+                            value: 0,
+                            text: "Align to Local",
+                        },
+                        {
+                            value: 1,
+                            text: "Align to Source",
+                        }],
+                        size: 2
+                    }
+                },
+                keyValue:"value",
+                onchange: (data)=>{
+                    app.drawingSettingsVM.setAlignMode(data.value);
+                },
+                optionElem:(data)=>{
+                    let valueElement = document.createElement("div");
+                    valueElement = document.createElement("span");
+                    valueElement.className = "option-label";
+                    valueElement.innerText = data.text;
+
+                    return valueElement;
+                },
+            }
+        ]
+    });
+    (await selFill).value("fill-mode", brush.fillMode);
+    (await selAlign).value("align-mode", brush.alignMode);
+    // (await selAlign).value(brush.alignMode);
 }
 
 

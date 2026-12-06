@@ -145,14 +145,23 @@ export async function select(options){
     const { id, groups } = options;
 
     const selectDrop = document.getElementById(id);
+    // selectDrop.dataset.type="select";
     const dropdownMenu = selectDrop.querySelector(".dropdown-menu");
+    let dataValue;
 
-    groups.forEach(async ({name, search, keyValue, onchange, optionElem})=>{
-
+    groups.map(async ({name, style, search, keyValue, onchange, header, optionElem})=>{
         const groupElem = document.createElement("div");
         groupElem.className = "dropdown-group";
         groupElem.dataset.group = name;
+        if(!!style) groupElem.dataset.style = style;
         dropdownMenu.append(groupElem);
+
+        if(!!header){
+            const groupHeader = document.createElement("div");
+            groupHeader.className = "dropdown-group-header";
+            groupHeader.append(header());
+            groupElem.append(groupHeader);
+        }
 
         const groupContent = document.createElement("div");
         groupContent.className = "dropdown-group-content";
@@ -171,19 +180,30 @@ export async function select(options){
             };
             groupContent.append(dropdownItem);
         });
+
+        if(!dataValue){
+            value(name, raw.data[0][keyValue]);
+        }
     });
     
 
     function value(group, val){
-        const groupElem = selectDrop.querySelector(`[data-group="${group}"]`);
+        const groupElem = selectDrop.querySelector(!group ? `.dropdown-group` : `[data-group="${group}"]`);
         const option = groupElem.querySelector(`.dropdown-option[data-value="${val}"]`);
-        groupElem.querySelector(`.dropdown-option.active`)?.classList.toggle("active", false);
-        option?.classList.toggle("active", true);
+        if(!option){
+            return;
+        }
+        
+        dataValue = val;
 
+        dropdownMenu.querySelector(`.dropdown-option.active`)?.classList.toggle("active", false);
+        option?.classList.toggle("active", true);
 
         const valueLabel = selectDrop.querySelector(".dropdown-label");
         valueLabel.innerHTML = "";
-        valueLabel.append(option?.cloneNode(true));
+        for(let i = 0; i < option?.children.length; i++){
+            valueLabel.append(option.children[i].cloneNode(true));
+        }
     }
 
     const select = {

@@ -46,8 +46,8 @@ public:
     bool isPatternEnable();
     bool isSolidColor();
 
-    void setAlignMode(string alignMode);
-    void setFillMode(string fillMode);
+    void setAlignMode(int alignMode);
+    void setFillMode(int fillMode);
     
     void setPattern(uintptr_t ptr, int size, int factor);
     void setShape(uintptr_t ptr, int size, int factor);

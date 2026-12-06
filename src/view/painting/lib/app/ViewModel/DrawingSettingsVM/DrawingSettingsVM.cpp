@@ -58,32 +58,13 @@ void DrawingSettingsVM::setPixelPerfect(bool isEnabled){
 
 
 
-void DrawingSettingsVM::setAlignMode(string alignMode){
-    ALIGN_MODE align;
-    if(alignMode == "local"){
-        align = ALIGN_MODE::LOCAL;
-    }
-    if(alignMode == "source"){
-        align = ALIGN_MODE::SOURCE;
-    }
-
-    _toolSettings->drawingContext.alignMode = (align); 
+void DrawingSettingsVM::setAlignMode(int alignMode){
+    _toolSettings->drawingContext.alignMode = (ALIGN_MODE)alignMode; 
     notify("brush");
 }
 
-void DrawingSettingsVM::setFillMode(string fillMode){
-    FILL_MODE fill;
-    if(fillMode == "fill"){
-        fill = FILL_MODE::FILL;
-    }
-    if(fillMode == "stamp"){
-        fill = FILL_MODE::STAMP;
-    }
-    if(fillMode == "preserve_alpha"){
-        fill = FILL_MODE::PRESERVE_ALPHA;
-    }
-
-    _toolSettings->drawingContext.fillMode = (fill); 
+void DrawingSettingsVM::setFillMode(int fillMode){
+    _toolSettings->drawingContext.fillMode = (FILL_MODE)fillMode; 
     notify("brush");
 }
 void DrawingSettingsVM::setPattern(uintptr_t ptr, int size, int factor){

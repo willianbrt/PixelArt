@@ -277,10 +277,10 @@
         <div class="modal-content row g-16">
             <div class="col g-8">
                 <div class="brush-pattern-preview">
-                    <canvas width="128" height="128"></canvas>
+                    <canvas width="96" height="96"></canvas>
                 </div>
                 
-                <section class="col g-8">
+                <!-- <section class="col g-8">
                     <div class="header-section">
                         <h4>Simple Settings</h4>
                     </div>
@@ -307,137 +307,90 @@
                             </div>
                         </div>
                     </div>
-                </section>
+                </section> -->
             </div>
             
             <div class="col g-16">
-                <section class="col g-4">
+                <section class="col g-8">
                     <div class="header-section">
-                        <h4>Shape</h4>
+                        <div class="title">Shape</div>
                     </div>
-
-<!-- 
-                    <div class="tab">
-                        <div class="tab-nav">
-                            <div class="tab-nav-item active" data-page-id="tab-shape-patterns">Geometric</div>
-                            <div class="tab-nav-item" data-page-id="tab-custom-patterns">Custom</div>
-                        </div>
-                        
-                        <div class="tab-items">
-                            <div class="tab-select active" id="tab-shape-patterns">
-                                <div id="shape-patterns"></div>
+                    <div class="col g-4">
+                        <div class="input-group">
+                            <span class="input-label">${Shape}</span>
+    
+                            <div class="dropdown" type="select" id="shape">
+                                <a class="dropdown-label"></a>
+                                <div class="dropdown-menu"> 
+                                </div>
                             </div>
+                        </div>
+    
+                           
+                        <div class="input-group">
+                            <span class="input-label">${Fill}</span>
 
-                            <div class="tab-select" id="tab-custom-patterns">
-                                <div id="custom-patterns"></div>
-                                <div class="row g-4">
-                                    <button class="btn-choice" style="flex: 1;"><span class="material-symbols-outlined">delete</span>Remover</button>
-                                    <button class="btn-choice" style="flex: 1;"><span class="material-symbols-outlined">delete</span>Remover</button>
+                            <div class="dropdown" type="select" id="fill-mode">
+                                <a class="dropdown-label"></a>
+                                <div class="dropdown-menu">
                                 </div>
                             </div>
                         </div>
                     </div>
- -->
 
-                    
-                    <div class="input-group">
-                        <span class="input-label">${Shape}</span>
-
-                        <div class="dropdown select-dropdown" id="shape">
-                            <a class="dropdown-label">None</a>
-                            <div class="dropdown-menu">
-                                <!-- <div class="dropdown-group">
-                                    <div class="dropdown-item" data-value="none"><span class="input-label">None</span></div>
-                                    <div class="dropdown-item" data-value="none"><span class="input-label">Brush Pattern</span></div>
-                                </div> -->
-                                <!-- <div class="dropdown-group">
-                                    <div class="pattern-list">
-                                        <div class="brush-pattern"><img class="material-symbols-outlined" src="./../../resource/img/brush_tip_line.png"></div>
-                                        <div class="brush-pattern"><img class="material-symbols-outlined" src="./../../resource/img/brush_tip_line.png"></div>
-                                        <div class="brush-pattern"><img class="material-symbols-outlined" src="./../../resource/img/brush_tip_line.png"></div>
-                                        <div class="brush-pattern"><img class="material-symbols-outlined" src="./../../resource/img/brush_tip_line.png"></div>
-                                        <div class="brush-pattern"><img class="material-symbols-outlined" src="./../../resource/img/brush_tip_line.png"></div>
-                                        <div class="brush-pattern"><img class="material-symbols-outlined" src="./../../resource/img/brush_tip_line.png"></div>
-                                    </div>
-                                </div> -->
-                            </div>
-                        </div>
-                    </div>
-
-
-                    <div class="input-group al-end">
-                        <span class="input-label">${Fill}</span>
-                        <select id="fill-mode">
-                            <option value="solid">Solid Color</option>
-                            <option value="stamp">Stamp</option>
-                            <option value="preserve_alpha">Preserve Opacity</option>
-                        </select>
-                    </div>
                 </section>
                 
-                <section class="col g-4" id="pane-pattern">
+                <section class="col g-8" id="pane-pattern">
                     <div class="header-section">
+                        <div class="title">Pattern</div>
+                    </div>
+                    
+                    <div class="col g-4">
                         <div class="input-group">
-                            <label class="input-label" for="enable-pattern">
-                                <h4>Pattern</h4>
-                            </label>
-                        </div>
-                    </div>
-                    
-                    <div class="input-group">
-                        <span class="input-label">${Pattern}</span>
+                            <span class="input-label">${Pattern}</span>
 
-                        <div class="dropdown select-dropdown" id="pattern">
-                            <a class="dropdown-label">None</a>
-                            <div class="dropdown-menu">
-                                <!-- <div class="dropdown-group">
-                                    <div class="dropdown-item" data-value="none"><span class="input-label">None</span></div>
-                                    <div class="dropdown-item" data-value="none"><span class="input-label">Brush Pattern</span></div>
-                                </div> -->
-                                <!-- <div class="dropdown-group">
-                                    <div class="pattern-list">
-                                        <div class="brush-pattern"><img class="material-symbols-outlined" src="./../../resource/img/brush_tip_line.png"></div>
-                                        <div class="brush-pattern"><img class="material-symbols-outlined" src="./../../resource/img/brush_tip_line.png"></div>
-                                        <div class="brush-pattern"><img class="material-symbols-outlined" src="./../../resource/img/brush_tip_line.png"></div>
-                                        <div class="brush-pattern"><img class="material-symbols-outlined" src="./../../resource/img/brush_tip_line.png"></div>
-                                        <div class="brush-pattern"><img class="material-symbols-outlined" src="./../../resource/img/brush_tip_line.png"></div>
-                                        <div class="brush-pattern"><img class="material-symbols-outlined" src="./../../resource/img/brush_tip_line.png"></div>
-                                    </div>
-                                </div> -->
+                            <div class="dropdown" type="select" id="pattern">
+                                <a class="dropdown-label"></a>
+                                <div class="dropdown-menu">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="input-group">
+                            <span class="input-label">${Align}</span>
+
+                            <div class="dropdown" type="select" id="align-mode">
+                                <a class="dropdown-label"></a>
+                                <div class="dropdown-menu">
+                                </div>
                             </div>
                         </div>
                     </div>
-
-                    <div class="input-group">
-                        <span class="input-label">${Align}</span>
-                        <select id="align-mode">
-                            <option value="local">to Local</option>
-                            <option value="source">to Source</option>
-                        </select>
-                    </div>
                 </section>
                 
-                <section class="col g-4" id="advanced-brush">
+                <section class="col g-8" id="advanced-brush">
                     <div class="header-section">
-                        <h4>Advanced</h4>
+                        <div class="title">Advanced</div>
                     </div>
 
-
-                    <div class="input-group">
-                        <div class="checkbox">
-                            <input type="checkbox" name="p-perfect"/>
-                            <label for="p-perfect"></label>
+                    <div class="col -g4">
+                        <div class="input-group">
+                            <div class="checkbox">
+                                <input type="checkbox" id="p-perfect"/>
+                                <label for="p-perfect"></label>
+                            </div>
+                            <label class="input-label" for="p-perfect">Pixel Perfect</label>
                         </div>
-                        <label class="input-label" for="p-perfect">Pixel Perfect</label>
+    
+                        <div class="input-group">
+                            <div class="checkbox">
+                                <input type="checkbox" id="b-snap"/>
+                                <label for="b-snap"></label>
+                            </div>
+                            <label class="input-label" for="b-snap">Snap to Grid</label>
+                        </div>
                     </div>
 
-                    <div class="input-group">
-                        <div class="checkbox">
-                            <input type="checkbox" id="b-snap"/>
-                            <label for="b-snap"></label>
-                        </div>
-                        <label class="input-label" for="b-snap">Snap to Grid</label>
-                    </div>
                 </section>
             </div>
         </div>

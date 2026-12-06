@@ -27,11 +27,8 @@ i, .material-symbols-outlined{
 .input-group{
     display: flex;
     gap:4px;
-    align-items: center;
     flex: 1;
-}
-.input-group.col{
-    align-items: normal;
+    align-items: center;
 }
 .input-label{
     font-family: "Jersey 10";
@@ -74,7 +71,7 @@ input{
     content:"";
     border-radius: 50%;
     position: absolute;
-    background-color: var(--emphasis-color);
+    background-color: var(--secondary-color);
     width: 8px;
     height: 8px;
     display: block;
@@ -84,10 +81,10 @@ input{
 }
 
 .checkbox input[type="checkbox"]:checked + label{
-    /* border: 1px solid var(--emphasis-color); */
+    /* border: 1px solid var(--secondary-color); */
 }
 .checkbox input[type="checkbox"]:checked + label::after{
-    background-color: var(--emphasis-color);
+    background-color: var(--secondary-color);
     right: 2px;
 }
 #mask-patterns{
@@ -118,7 +115,7 @@ input[type="range"]{
     background-color: transparent;
     padding: 0;
     margin: 0;
-    accent-color: var(--emphasis-color);
+    accent-color: var(--secondary-color);
     width:  100px;
 }
 input[type="range"]::-webkit-slider-runnable-track {
@@ -129,25 +126,24 @@ input[type="range"]::-webkit-slider-runnable-track {
 }
 input[type="range"]::-webkit-slider-thumb{
     -webkit-appearance : none;
-    background : var(--emphasis-color);
-    accent-color: var(--emphasis-color);
+    background : var(--secondary-color);
+    accent-color: var(--secondary-color);
     height: 12px;
     width:  12px;
     border-radius: 50%;
     margin-top: -4px;
 }
 
-
-select, .select-dropdown  .dropdown-label{
+select, .dropdown[type="select"]  .dropdown-label{
     border: none;
     outline: none;
-    max-width: 112px;
-    height: 100%;
+    height: 32px;
+    box-sizing: border-box;
     color: var(--light-text-color);
     background-color: transparent;
     font-family: "Jersey 10", sans-serif;
     font-size: 16px;
-    padding: 4px 4px 4px 8px;
+    padding: 4px 4px;
     background: #896a95;
     border-radius: 4px;
 }
@@ -166,26 +162,109 @@ select.select-ghost{
     background: transparent;
 }
 
-.dropdown [data-group="system-shapes"]{
+.dropdown[type="select"] .dropdown-menu.active {
     display: flex;
-    flex-direction: row;
-    gap: 4px;
-    padding: 8px 16px;
+    flex-direction: column;
+} 
+.dropdown[type="select"] .dropdown-group:not(:last-child)::after{
+    content:"";
+    display: block;
+    width: 80%;
+    height: 1px;
+    margin:4px auto;
+    border-bottom:var(--dark-text-color) dashed 1px;
 }
-.dropdown [data-group="system-shapes"] .dropdown-option{
+.dropdown[type="select"] .dropdown-group-header{
+    padding: 4px 16px; 
+}
+.dropdown [data-group="system-shapes"] .dropdown-label {
     display: flex;
     flex-direction: row;
     padding: 0;
+    gap: 4px;
+    padding: 4px 16px; 
 }
-.pattern-list{
+.dropdown  .dropdown-group-content .dropdown-option{
+    display: flex;
+}
+
+.dropdown .dropdown-label .option-label{
+    overflow: clip;
+}
+.dropdown .dropdown-group[data-style="list"] .dropdown-option .option-label{
+    padding: 4px 8px 4px 8px;
+    flex: 1;
+    text-wrap: nowrap;
+}
+.dropdown .dropdown-group[data-style="list"] .dropdown-option.active .option-label{
+    color: var(--dark-text-color) ;
+}
+.dropdown .dropdown-group[data-style="list"] .dropdown-group-content .dropdown-option.active{
+    background-color: var(--secondary-color);
+}
+.dropdown .dropdown-group[data-style="list"] .dropdown-group-content .dropdown-option::before{
+    content: "";
+    width: 16px;
+    text-align: center;
+    align-content: center;
+}
+.dropdown .dropdown-group[data-style="list"] .dropdown-group-content .dropdown-option.active::before{
+    content: "\f00c";
+    font-family: "FontAwesome";
+    font-size: 10px;
+    color: var(--dark-text-color);
+}
+.dropdown .dropdown-group-content .dropdown-option{
+    cursor: pointer;
+}
+.dropdown [data-group="shape-list"] .dropdown-group-content, 
+.dropdown [data-group="system-shapes"] .dropdown-group-content, 
+.dropdown [data-group="pattern-list"] .dropdown-group-content,
+.dropdown [data-group="system-patterns"] .dropdown-group-content
+{
     display: grid;
     grid-template-columns: repeat(4, 32px);
     gap: 6px 4px;
     padding: 8px 16px;
+    overflow-y: auto;
+    max-height: 128px;
 }
 
 
+.brush-pattern{
+    width: 24px;
+    height: 24px;
+}
+.brush-pattern span.material-symbols-outlined {
+    font-size: 24px;
+    color: var(--light-text-color);
+}
+.brush-pattern, .brush-pattern-preview{
+    color: #000;
+    background-color: #ffffff21;
+    border-radius: 4px;
+    padding: 4px;
 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+}
+.dropdown-option.active .brush-pattern, .brush-pattern-preview{
+    box-shadow: inset var(--secondary-color) 0px 0px 0px 1px;
+}
+
+.dropdown-label .brush-pattern{
+    background: transparent;
+}
+
+#modal-brush .dropdown-label .option-label{
+    width: 96px;
+    padding: 0px 4px;
+}
+.dropdown#shape, .dropdown#pattern{
+    width: fit-content;
+}
 
 
 body{
@@ -706,10 +785,6 @@ div#color-control {
     width: 100%;
     box-sizing: border-box;
 }
-#color-form .input-group{
-    text-align: center;
-    align-items: center;
-}
 div#picker-control {
     padding: 4px 8px;
 }
@@ -728,6 +803,7 @@ select[name="color-pattern"]{
     display: flex;
     flex-direction: row;
     gap: 4px;
+    margin: auto;
 }
 
 .floating-toolbar {
@@ -789,49 +865,6 @@ section#pane-footer{
 
 }
 }
-#pane-tool-options .brush-pattern span{
-    font-size: 16px;
-}
-#pane-tool-options .brush-pattern{
-    width: 24px;
-    height: 24px;
-    border-radius: 4px;
-}
-#modal-brush .content{
-    max-height: 272px;
-}
-span.line{
-    display: block;
-    height: 1px;
-    width: 90%;
-    background-color: #ffffff55;
-    margin: 8px auto;
-}
-.brush-pattern{
-    width: 24px;
-    height: 24px;
-}
-.brush-pattern, .brush-pattern-preview{
-    color: #000;
-    background-color: #ffffff21;
-    border-radius: 4px;
-    padding: 4px;
-
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    cursor: pointer;
-}
-.brush-pattern.active, .brush-pattern-preview{
-    box-shadow: inset var(--emphasis-color) 0px 0px 0px 2px;
-}
-.list-pattern{
-    display: flex;
-    column-gap: 4px;
-    row-gap: 6px; 
-    overflow: hidden;
-    /* padding:8px 0; */
-}
 .carousel-pages .disabled{
     color: var(--light-text-color);
     opacity: 0.3;
@@ -851,7 +884,7 @@ span.line{
     align-items: center;
 }
 .btn-carousel.active{
-    background: var(--emphasis-color);
+    background: var(--secondary-color);
     opacity: 100%;
     height: 6px;
     width:  6px;
@@ -916,14 +949,6 @@ span.line{
     gap: 4px;
 }
 
-
-.header-section{
-    border-bottom: 1px solid var(--light-text-color);
-    /* background-color: var(--primary-color); */
-}
-
-
-
 /*-------- MODAL -------*/
 .modal{
     position: absolute;
@@ -948,14 +973,22 @@ span.line{
     height: 16px;
     width: 50%;
 }
-/* 
 
-.brush-pattern.fill-pattern canvas {
-    border-radius: 2px;
+.modal#modal-brush .input-group .input-label{
+    min-width:64px;
+    
 }
-.brush-pattern.fill-pattern {
-    border-radius: 2px;
-    border: #e7deea 1px solid;
-    padding: 1px;
-    width: max-content;
-} */
+#modal-brush .content{
+    max-height: 272px;
+}
+#modal-brush .header-section{
+    border-bottom: 1px solid var(--primary-color);
+    /* background-color: var(--primary-color); */
+}
+#modal-brush .header-section .title {
+    background-color: var(--primary-color);
+    width: fit-content;
+    padding: 4px 16px;
+    color: var(--light-text-color);
+    font-family: 'Jersey 10';
+}
