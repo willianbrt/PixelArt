@@ -35,7 +35,6 @@ public:
     void setStabilizer(float stabilizer);
     void setSpacing(int spacing);
     void setPixelPerfect(bool isEnable);
-    void setSolidColor(bool isEnable);
 
     int getSize();
     float getHardness();
@@ -43,17 +42,15 @@ public:
     int getSpacing();
     float getStabilizer();
     bool getPixelPerfect();
-    bool isPatternEnable();
-    bool isSolidColor();
 
     void setAlignMode(int alignMode);
     void setFillMode(int fillMode);
     
+    void setPattern(int patternMode);
     void setPattern(uintptr_t ptr, int size, int factor);
     void setShape(uintptr_t ptr, int size, int factor);
     void setShape(string shape);
         
-    void setEnablePattern(bool enable);
     BrushDTO getBrush();
     void registerEvent(std::string eventType, emscripten::val action) override;
 };

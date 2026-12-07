@@ -22,8 +22,6 @@ public:
     int size;
     float stabilizer;
     bool pixelPerfect;
-    bool isPatternEnable;
-    bool isSolidColor;
     int typeBrushTip;
 };
 #endif

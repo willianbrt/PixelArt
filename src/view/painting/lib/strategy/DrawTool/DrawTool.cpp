@@ -20,7 +20,7 @@ void DrawTool::shape(const int& x, const int& y, const ToolRuntimeContext& toolR
         Color shapeColor = shape->getPixel(src.x, src.y);
         if(shapeColor.alpha == 0.0f) continue;
         
-        if(!_drawingContext->enablePattern){
+        if(_drawingContext->patternType == PATTERN_TYPE::DISABLED){
             Color color;
 
 
@@ -48,8 +48,8 @@ void DrawTool::fill(const int& x, const int& y, const ToolRuntimeContext& toolRu
     Color fillColor = _drawingContext->color;
 
     ISurface* pattern =
-        (_drawingContext->pattern && _drawingContext->enablePattern) ? _drawingContext->pattern->getMask() : 
-        _drawingContext->shape->getType() == TYPE_BRUSH_TIP::IMAGE ? _drawingContext->shape->getMask() :
+        (_drawingContext->pattern && _drawingContext->patternType == PATTERN_TYPE::CUSTOM) ? _drawingContext->pattern->getMask() : 
+        _drawingContext->shape->getType() == TYPE_BRUSH_TIP::IMAGE && _drawingContext->patternType == PATTERN_TYPE::BRUSH ? _drawingContext->shape->getMask() :
         nullptr;
 
     if(pattern != nullptr){

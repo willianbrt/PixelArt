@@ -124,9 +124,7 @@ CursorPass::CursorPass(EditorManager* manager, ToolManager* toolManager, ToolSet
     brushSizeLocation = glGetUniformLocation(shader.id(),"brushSize");
     brushColorLocation = glGetUniformLocation(shader.id(),"color");
     hardnessLocation = glGetUniformLocation(shader.id(),"hardness");
-    isSolidColorLocation = glGetUniformLocation(shader.id(),"isSolidColor");
     alignModeLocation = glGetUniformLocation(shader.id(),"alignMode");
-    isPatternEnableLocation = glGetUniformLocation(shader.id(),"isPatternEnable");
     typeBrushTipLocation = glGetUniformLocation(shader.id(),"typeBrushTip");
 }
 CursorPass::~CursorPass(){}
@@ -173,13 +171,9 @@ void CursorPass::render(){
 
     glUniform2f(brushSizeLocation, (float)_toolSettings->drawingContext.shape->getSize(), (float)_toolSettings->drawingContext.shape->getSize());
     
-    glUniform1f(isSolidColorLocation, _toolSettings->drawingContext.isSolidColor);
     glUniform1i(alignModeLocation, (int)_toolSettings->drawingContext.alignMode);
-
-
     glUniform4f(brushColorLocation, _toolSettings->drawingContext.color.red, _toolSettings->drawingContext.color.green, _toolSettings->drawingContext.color.blue, _toolSettings->drawingContext.hardness);
     glUniform1f(hardnessLocation, _toolSettings->drawingContext.hardness);
-    glUniform1f(isPatternEnableLocation, _toolSettings->drawingContext.enablePattern);
     glUniform1i(typeBrushTipLocation, (int)_toolSettings->drawingContext.shape->getType());
 
     quad.draw();

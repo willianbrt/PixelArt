@@ -18,8 +18,6 @@ unsigned int DrawingSettingsVM::getColor(){
 int DrawingSettingsVM::getSpacing() {return _toolSettings->drawingContext.spacing; }
 float DrawingSettingsVM::getStabilizer(){ return _toolSettings->drawingContext.stabilizer; }
 bool DrawingSettingsVM::getPixelPerfect(){ return _toolSettings->drawingContext.pixelPerfect; }
-bool DrawingSettingsVM::isPatternEnable(){ return _toolSettings->drawingContext.enablePattern; }
-bool DrawingSettingsVM::isSolidColor(){ return _toolSettings->drawingContext.isSolidColor; }
 
 void DrawingSettingsVM::setSize(int size){
     if(size < 1 || size > 16) return;
@@ -67,12 +65,19 @@ void DrawingSettingsVM::setFillMode(int fillMode){
     _toolSettings->drawingContext.fillMode = (FILL_MODE)fillMode; 
     notify("brush");
 }
+void DrawingSettingsVM::setPattern(int patternMode){
+    _toolSettings->drawingContext.patternType = (PATTERN_TYPE)patternMode; 
+
+    notify("brush");
+}
 void DrawingSettingsVM::setPattern(uintptr_t ptr, int size, int factor){
     int w = factor, h = size/factor;
 
     IBrushTip* pattern = _toolSettings->drawingContext.pattern;
     _toolSettings->drawingContext.pattern = new CustomTip(reinterpret_cast<unsigned int*>(ptr), w,h);
     delete pattern;
+
+    _toolSettings->drawingContext.patternType = PATTERN_TYPE::CUSTOM; 
 
     notify("brush");
 }
@@ -104,14 +109,6 @@ void DrawingSettingsVM::setShape(string pattern){
     notify("brush");
 }
 
-void DrawingSettingsVM::setEnablePattern(bool enable){
-    _toolSettings->drawingContext.enablePattern = (enable);
-    notify("brush");
-}
-void DrawingSettingsVM::setSolidColor(bool enable){
-    _toolSettings->drawingContext.isSolidColor = (enable);
-    notify("brush");
-}
 BrushDTO DrawingSettingsVM::getBrush(){
     SurfaceDTO shapeDTO;
     if( _toolSettings->drawingContext.shape != nullptr){
@@ -141,8 +138,6 @@ BrushDTO DrawingSettingsVM::getBrush(){
     brushDTO.alignMode = (int)_toolSettings->drawingContext.alignMode;
     brushDTO.stabilizer = _toolSettings->drawingContext.stabilizer*100;
     brushDTO.pixelPerfect = _toolSettings->drawingContext.pixelPerfect;
-    brushDTO.isPatternEnable = _toolSettings->drawingContext.enablePattern;
-    brushDTO.isSolidColor = _toolSettings->drawingContext.isSolidColor;
     
     
     return brushDTO;
@@ -175,14 +170,11 @@ EMSCRIPTEN_BINDINGS(pixel_editor_module){
         .function("getStabilizer", &DrawingSettingsVM::getStabilizer)
         .function("setAlignMode", &DrawingSettingsVM::setAlignMode)
         .function("setFillMode", &DrawingSettingsVM::setFillMode)
-        .function("setPattern", &DrawingSettingsVM::setPattern)
+        .function("setPattern", select_overload<void(int)>(&DrawingSettingsVM::setPattern))
+        .function("setCustomPattern", select_overload<void(uintptr_t, int, int)>(&DrawingSettingsVM::setPattern))
         .function("setShape", select_overload<void(string)>(&DrawingSettingsVM::setShape))
         .function("setCustomShape", select_overload<void(uintptr_t, int, int)>(&DrawingSettingsVM::setShape))
         .function("getBrush", &DrawingSettingsVM::getBrush)
-        .function("setEnablePattern", &DrawingSettingsVM::setEnablePattern)
-        .function("setSolidColor", &DrawingSettingsVM::setSolidColor)
-        .function("isSolidColor", &DrawingSettingsVM::isSolidColor)
-        .function("isPatternEnable", &DrawingSettingsVM::isPatternEnable)
         .function("registerEvent", &DrawingSettingsVM::registerEvent)
         ;
 };

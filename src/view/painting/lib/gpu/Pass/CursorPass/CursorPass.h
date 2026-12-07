@@ -30,11 +30,9 @@ private:
     ISurface* _pattern = nullptr;
     
     GLint brushSizeLocation;
-    GLint isSolidColorLocation;
     GLint alignModeLocation;
     GLint brushColorLocation;
     GLint hardnessLocation;
-    GLint isPatternEnableLocation;
     GLint typeBrushTipLocation;
     GLint editorSizeLocation;
     GLint texPatternSizeLocationH;

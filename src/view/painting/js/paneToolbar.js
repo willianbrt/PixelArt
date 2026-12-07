@@ -7,26 +7,6 @@ let history;
 const toolbar = {
     "drawing": [
         {
-            name:"enable-pattern",
-            value: ()=>{ return app.drawingSettingsVM.isPatternEnable(); },
-            label:"Pattern",
-            type:"checkbox",
-            icon: "texture",
-            action: function(value){
-                app.drawingSettingsVM.setEnablePattern(value);
-            }
-        },
-        {
-            name:"solid-color",
-            value: ()=>{ return app.drawingSettingsVM.isSolidColor(); },
-            label:"Solid Color",
-            type:"checkbox",
-            icon: "format_color_fill",
-            action: function(value){
-                app.drawingSettingsVM.setSolidColor(value);
-            }
-        },
-        {
             name:"size",
             value: ()=>{ return app.drawingSettingsVM.getSize(); },
             label:"Thinkeness",
@@ -233,7 +213,6 @@ async function buildToolbar(){
 
 async function buildModalBrush(){
     const brush = app.drawingSettingsVM.getBrush();
-    console.log(brush)
     let patternRepository = await PatternRepository();
     
     var modalBrush = modal({modalId: "modal-brush", triggerId: "btn-modal-brush"});
@@ -318,10 +297,9 @@ async function buildModalBrush(){
                 name:"system-patterns",
                 // style:"list",
                 onchange: (data)=>{
-                    // app.drawingSettingsVM.setShape(data.value);
+                    app.drawingSettingsVM.setPattern(data.value);
                 },
                 search: async(index,limit)=>{
-                    console.log(brush.pattern)
                     return {
                         data:[
                         {
@@ -361,7 +339,7 @@ async function buildModalBrush(){
                 onchange: (data)=>{
                     const patternPtr = app.malloc(data.buffer);
                     const size = data.buffer.byteLength/4;
-                    app.drawingSettingsVM.setPattern(patternPtr, size, data.width);
+                    app.drawingSettingsVM.setCustomPattern(patternPtr, size, data.width);
                 },
                 header: ()=>{
                     let title = document.createElement("span");
@@ -425,11 +403,11 @@ async function buildModalBrush(){
                 search: async(index,limit)=>{
                     return {
                         data:[{
-                            value: 0,
+                            value: 1,
                             text: "Align to Local",
                         },
                         {
-                            value: 1,
+                            value: 2,
                             text: "Align to Source",
                         }],
                         size: 2
